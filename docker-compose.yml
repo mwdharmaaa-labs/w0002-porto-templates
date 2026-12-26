@@ -1,0 +1,22 @@
+services:
+  web:
+    build:
+      context: .
+      target: runner
+    image: porto-template:local
+    restart: "no"
+    ports:
+      - "127.0.0.1:${HOST_PORT:-3000}:3000"
+    env_file:
+      - .env
+    deploy:
+      resources:
+        limits:
+          cpus: "${CONTAINER_CPUS}"
+          memory: "${CONTAINER_MEM_MB}M"
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:3000/"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

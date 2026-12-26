@@ -1,0 +1,10 @@
+node_modules
+.next
+.git
+out
+dist
+coverage
+.env
+.env.*
+!.env.example
+tasks
