@@ -1,0 +1,96 @@
+@import "tailwindcss";
+
+:root,
+[data-theme="soft-sage"] {
+  --bg-canvas: #fbfbfa;
+  --bg-surface: #ffffff;
+  --bg-alt: #f2f5f0;
+  --bg-hero: #e9f2e6;
+  --bg-chip: #eef2ec;
+  --bg-pill: #e7f2e4;
+  --bg-accent-solid: #5a8357;
+  --bg-primary-btn: #252724;
+  --bg-primary-btn-hover: #3b3e39;
+  --text-primary-btn: #ffffff;
+  --text-primary: #20211f;
+  --text-secondary: #626760;
+  --text-muted: #737870;
+  --text-eyebrow: #4c7649;
+  --border-hairline: rgba(0, 0, 0, 0.08);
+  --border-strong: rgba(0, 0, 0, 0.16);
+  --ring-focus: rgba(102, 140, 99, 0.35);
+  --font-display: var(--font-fraunces), Georgia, serif;
+}
+
+[data-theme="monocrom"] {
+  --bg-canvas: #050505;
+  --bg-surface: #111111;
+  --bg-alt: #0c0c0c;
+  --bg-hero: #141414;
+  --bg-chip: #171717;
+  --bg-pill: #1a1a1a;
+  --bg-accent-solid: #8a8a8a;
+  --bg-primary-btn: #d4d4d4;
+  --bg-primary-btn-hover: #e5e5e5;
+  --text-primary-btn: #0a0a0a;
+  --text-primary: #d4d4d4;
+  --text-secondary: #949494;
+  --text-muted: #6b6b6b;
+  --text-eyebrow: #a3a3a3;
+  --border-hairline: #262626;
+  --border-strong: #383838;
+  --ring-focus: rgba(163, 163, 163, 0.35);
+  --font-display: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+[data-theme="default"] {
+  --bg-canvas: #fafafa;
+  --bg-surface: #ffffff;
+  --bg-alt: #f4f4f5;
+  --bg-hero: #f4f4f5;
+  --bg-chip: #f4f4f5;
+  --bg-pill: #ececef;
+  --bg-accent-solid: #18181b;
+  --bg-primary-btn: #18181b;
+  --bg-primary-btn-hover: #27272a;
+  --text-primary-btn: #fafafa;
+  --text-primary: #18181b;
+  --text-secondary: #52525b;
+  --text-muted: #71717a;
+  --text-eyebrow: #3f3f46;
+  --border-hairline: rgba(24, 24, 27, 0.1);
+  --border-strong: rgba(24, 24, 27, 0.22);
+  --ring-focus: rgba(24, 24, 27, 0.2);
+  --font-display: var(--font-dm-sans), system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+body {
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-mono-data {
+  font-family: var(--font-geist-mono), ui-monospace, monospace;
+}
+
+@media print {
+  body {
+    background: #ffffff !important;
+    color: #111111 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+}
