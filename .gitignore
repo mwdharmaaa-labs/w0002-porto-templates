@@ -10,3 +10,9 @@ coverage/
 .DS_Store
 next-env.d.ts
 tsconfig.tsbuildinfo
+*.mp4
+*.webm
+*.mov
+*.mkv
+videos/
+demos/
