@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, FileText, Github, Globe, Linkedin, Mail, Twitter } from "lucide-react";
+import { ArrowUpRight, AtSign, Briefcase, Code2, FileText, Globe, Mail } from "lucide-react";
 import type { PortfolioConfig } from "@/core/config/schema";
 
 interface FooterProps {
@@ -7,9 +7,9 @@ interface FooterProps {
 }
 
 const iconMap = {
-  github: Github,
-  linkedin: Linkedin,
-  x: Twitter,
+  github: Code2,
+  linkedin: Briefcase,
+  x: AtSign,
   mail: Mail,
   globe: Globe,
   file: FileText,
