@@ -2,7 +2,7 @@
 id: "003"
 title: "Rename portfolio persona to Sahamana Dewa"
 type: "chore"
-status: "in-progress"
+status: "done"
 created_at: "2026-12-28"
 updated_at: "2026-12-28"
 ---
