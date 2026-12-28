@@ -2,11 +2,11 @@ import { portfolioConfigSchema, type PortfolioConfig } from "@/core/config/schem
 
 const rawPortfolio: PortfolioConfig = {
   meta: {
-    siteTitle: "Daniel Hartono | Full-Stack Software Engineer",
+    siteTitle: "Sahamana Dewa | Full-Stack Software Engineer",
     siteDescription:
       "Reusable full-stack engineer portfolio template featuring case studies, grouped technical stack, timeline, and print-ready CV.",
     defaultTheme: "soft-sage",
-    copyrightName: "Daniel Hartono",
+    copyrightName: "Sahamana Dewa",
   },
   sections: {
     about: true,
@@ -19,8 +19,8 @@ const rawPortfolio: PortfolioConfig = {
     contact: true,
   },
   profile: {
-    name: "Daniel Hartono",
-    handle: "@danielhartono",
+    name: "Sahamana Dewa",
+    handle: "@sahamanadewa",
     role: "Full-Stack Software Engineer",
     tagline:
       "I design and ship resilient web products, clean APIs, and calm user interfaces from database schema to browser frame.",
@@ -377,7 +377,7 @@ const rawPortfolio: PortfolioConfig = {
   testimonials: [
     {
       quote:
-        "Daniel pairs deep backend reliability with an unusually calm eye for interface detail. Our finance close went from chaotic to predictable.",
+        "Sahamana pairs deep backend reliability with an unusually calm eye for interface detail. Our finance close went from chaotic to predictable.",
       author: "Maya Sari",
       role: "Head of Operations",
       organization: "Northstar Ledger Labs",
