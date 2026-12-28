@@ -9,7 +9,7 @@ interface ProjectCardProps {
 
 export function ProjectCard({ project, onSelect, onTagClick }: ProjectCardProps) {
   return (
-    <article className="group flex flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--border-strong)]">
+    <article className="group flex w-[84vw] max-w-[360px] shrink-0 snap-start flex-col justify-between rounded-2xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] p-6 transition hover:border-[var(--border-strong)]">
       <div>
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center rounded-full bg-[var(--bg-pill)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--text-eyebrow)]">

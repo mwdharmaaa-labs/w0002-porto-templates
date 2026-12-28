@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
-import { Search, X } from "lucide-react";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import type { Project } from "@/core/config/schema";
 import {
   filterProjects,
@@ -21,11 +21,23 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
   const [query, setQuery] = useState("");
   const [activeTag, setActiveTag] = useState<string | null>(null);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
 
   const visibleProjects = useMemo(
     () => filterProjects(projects, category, query, activeTag),
     [projects, category, query, activeTag],
   );
+
+  useEffect(() => {
+    if (trackRef.current) {
+      trackRef.current.scrollLeft = 0;
+    }
+  }, [category, query, activeTag]);
+
+  function scrollTrack(direction: -1 | 1) {
+    if (!trackRef.current) return;
+    trackRef.current.scrollBy({ left: direction * 380, behavior: "smooth" });
+  }
 
   function resetFilters() {
     setCategory("All");
@@ -88,20 +100,45 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             })}
           </div>
 
-          {activeTag ? (
-            <button
-              type="button"
-              onClick={() => setActiveTag(null)}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-pill)] px-3 py-1 text-xs font-semibold text-[var(--text-eyebrow)] border border-[var(--border-hairline)] cursor-pointer"
-            >
-              <span>Tag: {activeTag}</span>
-              <X className="h-3 w-3" />
-            </button>
-          ) : null}
+          <div className="flex items-center gap-2">
+            {activeTag ? (
+              <button
+                type="button"
+                onClick={() => setActiveTag(null)}
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-pill)] px-3 py-1 text-xs font-semibold text-[var(--text-eyebrow)] border border-[var(--border-hairline)] cursor-pointer"
+              >
+                <span>Tag: {activeTag}</span>
+                <X className="h-3 w-3" />
+              </button>
+            ) : null}
+
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => scrollTrack(-1)}
+                aria-label="Scroll projects left"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                <ChevronLeft className="h-4 w-4" />
+              </button>
+              <button
+                type="button"
+                onClick={() => scrollTrack(1)}
+                aria-label="Scroll projects right"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-xl border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] cursor-pointer"
+              >
+                <ChevronRight className="h-4 w-4" />
+              </button>
+            </div>
+          </div>
         </div>
 
         {visibleProjects.length > 0 ? (
-          <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
+          <div
+            ref={trackRef}
+            data-testid="projects-carousel"
+            className="mt-8 flex gap-5 overflow-x-auto snap-x snap-mandatory pb-4 -mx-5 px-5 sm:mx-0 sm:px-0"
+          >
             {visibleProjects.map((project) => (
               <ProjectCard
                 key={project.slug}
