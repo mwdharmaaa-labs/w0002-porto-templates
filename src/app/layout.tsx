@@ -31,7 +31,7 @@ const themeInitScript = `
 (function () {
   try {
     var saved = localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)});
-    var allowed = ["soft-sage", "monocrom", "default"];
+    var allowed = ["soft-sage", "monocrom"];
     var theme = allowed.indexOf(saved) >= 0 ? saved : ${JSON.stringify(portfolioConfig.meta.defaultTheme)};
     document.documentElement.setAttribute("data-theme", theme);
   } catch (e) {

@@ -10,21 +10,15 @@ export interface ThemeOption {
 export const THEME_OPTIONS: ThemeOption[] = [
   {
     id: "soft-sage",
-    label: "Soft Sage",
+    label: "Light",
     description: "Warm editorial light",
     swatch: "#5a8357",
   },
   {
     id: "monocrom",
-    label: "Monocrom",
+    label: "Dark",
     description: "Soothing grayscale dark",
     swatch: "#171717",
-  },
-  {
-    id: "default",
-    label: "Minimal",
-    description: "Crisp monochrome light",
-    swatch: "#d4d4d4",
   },
 ];
 

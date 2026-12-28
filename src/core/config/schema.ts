@@ -1,6 +1,6 @@
 import { z } from "zod";
 
-export const themeIdSchema = z.enum(["soft-sage", "monocrom", "default"]);
+export const themeIdSchema = z.enum(["soft-sage", "monocrom"]);
 export type ThemeId = z.infer<typeof themeIdSchema>;
 
 export const availabilityStatusSchema = z.enum([

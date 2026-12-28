@@ -7,10 +7,9 @@ A reusable, config-driven full-stack software engineer portfolio template built 
 - **Single source of truth**: edit `src/data/portfolio.ts` to replace profile details, projects, skills, experience, services, achievements, testimonials, and contact links.
 - **Schema-validated config**: `src/core/config/schema.ts` validates the portfolio structure with Zod so broken fields fail fast.
 - **Section toggles**: enable or disable any section via `sections` in `src/data/portfolio.ts`.
-- **Soothing themes**:
-  - `soft-sage` (default): warm editorial light (`#fbfbfa` canvas, soft sage accents, Fraunces display typography).
-  - `monocrom`: soothing grayscale dark (`#050505` canvas, `#d4d4d4` headings, zero `#ffffff` glare).
-  - `default`: crisp monochrome light.
+- **Soothing themes (Light and Dark)**:
+  - `soft-sage` (default, Light): warm editorial light (`#fbfbfa` canvas, soft sage accents, Fraunces display typography).
+  - `monocrom` (Dark): soothing grayscale dark (`#050505` canvas, `#d4d4d4` headings, zero `#ffffff` glare).
 - **Filterable projects and case studies**: search, category tabs, clickable tech tags, and a full case study modal (`Problem`, `Approach`, `Highlights`, `Outcome & Lessons`).
 - **Honest tech and language matrix**: grouped by layer (`Languages`, `Frontend`, `Backend & APIs`, `Data & Infrastructure`) with usage context instead of arbitrary percentage bars.
 - **Print-ready CV (`/cv`)**: generated from the same config with a dedicated print layout.
